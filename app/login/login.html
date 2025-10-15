@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生教务系统 - 登录</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <h2>学生教务系统</h2>
+            <p>欢迎使用学生教务系统，在这里您可以轻松管理您的学业信息，查看课程安排，查询成绩，并与教师保持良好沟通。</p>
+            <ul class="features">
+                <li><i class="fas fa-check-circle"></i> 查看课程表与考试安排</li>
+                <li><i class="fas fa-check-circle"></i> 查询成绩与学业进度</li>
+                <li><i class="fas fa-check-circle"></i> 在线选课与退课</li>
+                <li><i class="fas fa-check-circle"></i> 与教师在线交流</li>
+            </ul>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-header">
+                <h1>用户登录</h1>
+                <p>请选择账号类型并登录系统</p>
+            </div>
+            
+            <div class="account-type-selector">
+                <div class="type-option active" data-type="student">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>学生</span>
+                </div>
+                <div class="type-option" data-type="teacher">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>教师</span>
+                </div>
+                <div class="type-option" data-type="admin">
+                    <i class="fas fa-user-cog"></i>
+                    <span>管理员</span>
+                </div>
+            </div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="请输入用户名" required>
+                    <div class="error-message" id="usernameError">用户名应为4-16位字母、数字或下划线</div>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="请输入密码" required>
+                    <div class="error-message" id="passwordError">密码长度至少8位，需包含字母和数字</div>
+                </div>
+                
+                <div class="remember-forgot">
+                    <div class="remember">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">记住密码</label>
+                    </div>
+                    <a href="#" class="forgot">忘记密码?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">登录</button>
+                
+                <div class="register-link">
+                    还没有账号? <a href="../register/register.html">立即注册</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

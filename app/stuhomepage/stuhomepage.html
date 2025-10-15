@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生教务系统 - 主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stuhomepage.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>学生<span>教务</span>系统</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="home"><i class="fas fa-home"></i> 系统首页</li>
+                <li data-page="profile"><i class="fas fa-user-graduate"></i> 个人信息</li>
+                <li data-page="schedule"><i class="fas fa-calendar-alt"></i> 课程安排</li>
+                <li data-page="grades"><i class="fas fa-chart-bar"></i> 成绩查询</li>
+                <li data-page="course-selection"><i class="fas fa-book"></i> 选课中心</li>
+                <li data-page="exams"><i class="fas fa-file-invoice"></i> 考试安排</li>
+                <li data-page="payment"><i class="fas fa-money-bill-wave"></i> 学费缴纳</li>
+                <li data-page="settings"><i class="fas fa-cog"></i> 系统设置</li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 头部信息 -->
+            <div class="header">
+                <div class="user-info">
+                    <div class="avatar" id="user-avatar">?</div>
+                    <div class="welcome">
+                        <h2 id="welcome-message">正在加载用户信息...</h2>
+                        <p id="user-info">计算机科学与技术学院 | 年级加载中</p>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="搜索课程、通知或功能...">
+                </div>
+            </div>
+            
+            <!-- 数据卡片 -->
+            <div class="dashboard-cards">
+                <div class="card" id="course-card">
+                    <div class="card-header">
+                        <div class="card-title">本学期课程</div>
+                        <div class="card-icon bg-primary">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="card-content" id="course-count">0</div>
+                    <div class="card-footer" id="course-credits">共0学分</div>
+                </div>
+                
+                <div class="card" id="grade-card">
+                    <div class="card-header">
+                        <div class="card-title">平均成绩</div>
+                        <div class="card-icon bg-success">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-content" id="average-grade">0</div>
+                    <div class="card-footer" id="grade-rank">专业排名: 加载中</div>
+                </div>
+                
+                <div class="card" id="todo-card">
+                    <div class="card-header">
+                        <div class="card-title">待办事项</div>
+                        <div class="card-icon bg-warning">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="card-content" id="todo-count">0</div>
+                    <div class="card-footer" id="todo-due">0项即将到期</div>
+                </div>
+                
+                <div class="card" id="notice-card">
+                    <div class="card-header">
+                        <div class="card-title">校园通知</div>
+                        <div class="card-icon bg-accent">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                    </div>
+                    <div class="card-content" id="notice-count">0</div>
+                    <div class="card-footer" id="notice-unread">0条未读</div>
+                </div>
+            </div>
+            
+            <!-- 课程表 -->
+            <div class="schedule">
+                <div class="section-title">
+                    本周课程表
+                    <a href="full-schedule.html" id="view-schedule-link">查看完整课表 <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <table class="schedule-table" id="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>时间/日期</th>
+                            <th>周一</th>
+                            <th>周二</th>
+                            <th>周三</th>
+                            <th>周四</th>
+                            <th>周五</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-body">
+                        <!-- 课程表内容将通过JavaScript动态生成 -->
+                        <tr>
+                            <td>08:00-09:40</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>10:00-11:40</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>14:00-15:40</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>16:00-17:40</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 通知公告 -->
+            <div class="notifications">
+                <div class="section-title">
+                    最新通知
+                    <a href="notifications.html" id="view-notices-link">查看全部 <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <ul class="notification-list" id="notification-list">
+                    <!-- 通知内容将通过JavaScript动态生成 -->
+                    <li class="notification-empty" id="notification-empty">
+                        <div class="notification-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>暂无通知</h4>
+                            <p>当前没有新的通知消息</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="stuhomepage.js"></script>
+</body>
+</html>
